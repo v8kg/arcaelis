@@ -1,10 +1,10 @@
 $TestMap = $false
 $NoElev = $false
 $LocalPayload = ''
-$PayloadUrl = 'https://raw.githubusercontent.com/b9xr/kurkuri/main/payload.enc'
-$LicUrl = 'https://raw.githubusercontent.com/b9xr/kurkuri/main/lic.json'
+$PayloadUrl = 'https://v8kg.github.io/kurkuri-panel/payload.enc'
+$LicUrl = 'https://v8kg.github.io/kurkuri-panel/lic.json'
 $Key = ''
-$LoaderRev = 'kurkuri-rev-20261229-051034'
+$LoaderRev = 'kurkuri-rev-20261229-051059'
 $WatchSecs = 300
 for ($ai = 0; $ai -lt $args.Count; $ai++) {
     $tok = [string]$args[$ai]
