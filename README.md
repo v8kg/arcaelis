@@ -1,9 +1,11 @@
 ﻿# kurkuri-panel
 
-Web panel for the kurkuri external.
+Served straight from the kurkuri host: open `http://<your-lan-ip>:8787/` in a browser.
 
-Hosted copy: https://v8kg.github.io/kurkuri-panel/
+The exact URL (with the right port if 8787 was taken) is shown in the menu under Misc -> About -> Panel and in `/api/state` as `url`. The server listens on all interfaces, so any phone or PC on the same network can open the same IP URL.
 
-The page controls the local kurkuri panel on http://127.0.0.1:8787 (ports 8787-8836). Start kurkuri first, then open the hosted page - it finds the local panel automatically and talks to it directly (CORS enabled on the local server). StreamProof must be left alone / page still works either way.
+The embedded HTML in webpanel.cpp matches panel/index.html byte for byte.
 
-The same HTML is embedded in the DLL (webpanel.cpp) and served at http://127.0.0.1:8787/ when you open it on the machine.
+A public Cloudflare quick tunnel is started automatically with the panel, so the menu and phone panel work from anywhere: the `https://<random>.trycloudflare.com/` link is shown in Misc -> About -> Public and in `/api/state` as `publicUrl`. On first use the host downloads `cloudflared.exe` (~56 MB) into `%LOCALAPPDATA%\Kurkuri\`; after that it starts in a few seconds. Both the local URL and the public URL die with the injected copy.
+
+The GitHub Pages copy (`https://v8kg.github.io/kurkuri-panel/`) is only the UI shell. It auto-discovers the live public tunnel through the ntfy topic and connects to it, so opening that page on any device controls the running host without copying links.
