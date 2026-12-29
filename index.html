@@ -74,7 +74,6 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
   <div class="row"><label class="big"><span class="dot" data-lit="spinOn"></span>Spinbot</label><input type="checkbox" class="sw" data-b="spinOn"></div>
   <div class="row"><label>Speed</label><div class="krow"><input type="range" data-r="spinSpeed" min="60" max="7500" step="10"><span class="val" data-v="spinSpeed"></span></div></div>
   <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindSpinMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindSpinVk"></button></div></div>
-  <div class="note">Rotates your character. No mouse move, no walkspeed writes.</div>
 </div>
 
 <div class="card">
@@ -107,14 +106,12 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
     <span data-p="142,0.62,0.90" style="background:#58e68a"></span>
     <span data-p="220,0.04,0.97" style="background:#f2f4f7"></span>
   </div>
-  <div class="note">Chams use the same color. Triggerbot targets chams.</div>
 </div>
 
 <div class="card">
   <h2><i></i>Character</h2>
   <div class="row"><label>Headless</label><input type="checkbox" class="sw" data-b="headless"></div>
   <div class="row"><label>Korblox</label><input type="checkbox" class="sw" data-b="korblox"></div>
-  <div class="note">Applied to your local character only.</div>
 </div>
 
 <div class="card">
@@ -125,6 +122,7 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
   <div class="row"><label>Hide keybind list</label><input type="checkbox" class="sw" data-b="hideKeys"></div>
   <div class="row"><label>Unlimited FPS</label><input type="checkbox" class="sw" id="unlim"></div>
   <div class="row"><label>Max FPS</label><div class="krow"><input type="range" id="fpsRange" min="15" max="1000" step="5"><span class="val" id="fpsVal"></span></div></div>
+  <div class="row"><label>Low-end mode</label><input type="checkbox" class="sw" data-b="lowEnd"></div>
   <div class="row"><label>Menu</label><div class="krow"><select data-mode="bindMenuMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindMenuVk"></button></div></div>
   <div class="row"><label>Eject panic key</label><div class="krow"><button class="keybtn" data-key="bindEjectVk"></button></div></div>
 </div>
@@ -134,18 +132,17 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
   <div class="row"><label>Show / hide menu</label><button class="p" id="btnMenu">Show menu</button></div>
   <div class="row"><label>Show / hide overlay</label><button class="p" id="btnOv">Toggle overlay</button></div>
   <div class="row"><label>Panic</label><button class="d" id="btnPanic">Eject everything</button></div>
-  <div class="note">Panic stops every feature, closes all windows and kills the hidden host. This page disconnects right after.</div>
 </div>
 
 </div>
-<footer>kurkuri web panel &#183; localhost only &#183; press any key on a keybind button to rebind, Esc clears</footer>
 </div>
 <script>
 var S={},capturing=null;
 function $(s){return document.querySelector(s)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var BASE='',probing=false;
-function isHosted(){return !(location.protocol==='file:'||((location.hostname==='127.0.0.1'||location.hostname==='localhost')&&(+location.port)>=8787&&(+location.port)<=8836))}
+var directPage=(location.protocol==='http:'&&(+location.port)>=8787&&(+location.port)<=8836)||(location.protocol==='https:'&&/\.trycloudflare\.com$/i.test(location.hostname));
+function isHosted(){return !(location.protocol==='file:'||directPage)}
 function api(p,b){return fetch(BASE+p,b?{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b}:{}).then(function(r){return r.json()}).catch(function(){return {}})}
 function probe(){if(probing||BASE)return;probing=true;var found=false;for(var p=8787;p<=8836;p++){(function(port){var ctl=new AbortController();var t=setTimeout(function(){ctl.abort()},700);fetch('http://127.0.0.1:'+port+'/api/state',{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!found&&j&&typeof j==='object'){found=true;BASE='http://127.0.0.1:'+port;S=j;render();probing=false}}).catch(function(){clearTimeout(t)})})(p)}setTimeout(function(){probing=false},900)}
 function set(k,v){return api('/api/set',encodeURIComponent(k)+'='+encodeURIComponent(v)).then(poll)}
@@ -183,10 +180,10 @@ function render(){
   var pm=$('#pMs');if(pm)pm.textContent=(S.fpsMs||0).toFixed(2)+' ms';
   var ps=$('#pShots');if(ps)ps.textContent=S.shots||0;
   var st=$('#pStatus');if(st)st.textContent=S.status||'-';
-  var u=$('#url');if(u)u.textContent=S.port?('http://127.0.0.1:'+S.port):(location.protocol==='file:'?'local file':location.host);
+  var u=$('#url');if(u)u.textContent=S.publicUrl||S.url||(S.port?('http://127.0.0.1:'+S.port):(location.protocol==='file:'?'local file':location.host));
   var bm=$('#btnMenu');if(bm)bm.textContent=S.menuVisible?'Hide menu':'Show menu';
 }
-function poll(){if(isHosted&&!BASE){probe();var ps=$('#pStatus');if(ps&&!S.status)ps.textContent='searching panel...';return Promise.resolve()}return api('/api/state').then(function(j){if(j&&typeof j==='object'){S=j;render()}})}
+function poll(){if(!directPage&&isHosted()&&!BASE){probe();var ps=$('#pStatus');if(ps&&!S.status)ps.textContent='searching panel...';return Promise.resolve()}return api('/api/state').then(function(j){if(j&&typeof j==='object'){S=j;render()}})}
 document.addEventListener('change',function(e){
   var el=e.target;
   if(el.dataset&&el.dataset.b){set(el.dataset.b,el.checked?1:0);return}
