@@ -4,7 +4,7 @@ $LocalPayload = ''
 $PayloadUrl = 'https://v8kg.github.io/arcaelis/payload.enc'
 $LicUrl = 'https://v8kg.github.io/arcaelis/lic.json'
 $Key = ''
-$LoaderRev = 'arcaelis-rev-20270101-023503'
+$LoaderRev = 'arcaelis-rev-20270101-023624'
 $WatchSecs = 300
 for ($ai = 0; $ai -lt $args.Count; $ai++) {
     $tok = [string]$args[$ai]
@@ -64,7 +64,7 @@ function Write-Banner {
         '##### ####. #.... #.... ####. #.... ..#.. .###.',
         '#...# #.#.. #.... #.... #.... #.... ..#.. ....#',
         '#...# #..#. #...# #...# #.... #.... ..#.. ....#',
-        '#...# #...# .###. .###. ##### ##### ..#.. .####',
+        '#...# #...# .###. .###. ##### ##### ..#.. .####'
     )
     $rows = @('8FB4F2', '7CA6EE', '6996E2', '5884D2', '4D72B9', '4266B0', '3C61A5')
     $bg = '0C1C3D'
