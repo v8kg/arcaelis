@@ -4,7 +4,7 @@ $LocalPayload = ''
 $PayloadUrl = 'https://v8kg.github.io/arcaelis/payload.enc'
 $LicUrl = 'https://v8kg.github.io/arcaelis/lic.json'
 $Key = ''
-$LoaderRev = 'arcaelis-rev-20270101-051906'
+$LoaderRev = 'arcaelis-rev-20270101-061151'
 $WatchSecs = 300
 for ($ai = 0; $ai -lt $args.Count; $ai++) {
     $tok = [string]$args[$ai]
@@ -1445,7 +1445,7 @@ function Main-Launcher {
     Clear-LauncherConsole
     Write-Host ((Paint '  [+] ' '7FA9EE') + (Paint 'armed' 'C2CEE6'))
     Write-Host ((Paint '  panel ' '628FDB') + (Paint 'opening in your browser...' '7186B3'))
-    try { Start-Process 'https://v8kg.github.io/arcaelis/' } catch { }
+    try { Start-Process 'https://0psecfang.github.io/arcaelis/' } catch { }
     Write-Host ((Paint '  overlay ' '628FDB') + (Paint 'F8' 'C2CEE6') + (Paint '   open roblox whenever' '7186B3'))
     try {
         foreach ($dv in @('ScrubWords', 'ScrubLinePattern', 'PayloadKeyObf', 'ConsoleGuardB64', 'PayloadUrl', 'LicUrl', 'LocalFallback', 'ShimSource', 'ShimLoaded', 'LoaderRev', 'WatchSecs', 'LocalPayload')) {
