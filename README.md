@@ -9,3 +9,5 @@ The site is the control panel. Open `https://v8kg.github.io/arcaelis/` on any de
 No in-game menu. Everything (combat, movement, visuals, interface, keybinds, panic) lives on the page: `/api/state` for live state, `/api/set` to change settings, `/api/panic` to eject.
 
 `index.html` here is embedded into the core DLL byte for byte by `python build_fileless.py --deploy-pages`.
+
+Triggerbot: the site switch turns it on in `Always` mode; picking `Hold` or `Toggle` with a key (default Mouse4 Hold) lets the keybind drive it instead.

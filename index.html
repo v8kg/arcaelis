@@ -229,7 +229,7 @@ function render(){
   $$('[data-b]').forEach(function(el){var k=el.dataset.b;if(k in S)el.checked=!!S[k]});
   $$('[data-r]').forEach(function(el){var k=el.dataset.r;if(!(k in S))return;if(el===document.activeElement&&el.matches(':active'))return;el.value=S[k];paintRange(el);var v=document.querySelector('[data-v="'+k+'"]');if(v)v.textContent=fmtV(k,S[k])});
   $$('[data-mode]').forEach(function(el){var k=el.dataset.mode;if(k in S)el.value=String(S[k])});
-  $$('[data-key]').forEach(function(el){if(capturing)return;var k=el.dataset.key;el.textContent=vkName(S[k])});
+  $$('[data-key]').forEach(function(el){if(capturing)return;var k=el.dataset.key;var m=S[k.replace(/Vk$/,'Mode')];el.textContent=(m===0&&k!=='bindEjectVk')?'Always':vkName(S[k])});
   $$('[data-lit]').forEach(function(el){el.classList.toggle('on',!!S[el.dataset.lit])});
   var un=S.maxFps<=0;var ur=$('#unlim');if(ur)ur.checked=un;
   var fr=$('#fpsRange');if(fr&&!(fr===document.activeElement&&fr.matches(':active')))fr.value=un?1000:Math.max(15,Math.min(1000,S.maxFps||240));paintRange(fr);
