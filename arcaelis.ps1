@@ -4,7 +4,7 @@ $LocalPayload = ''
 $PayloadUrl = 'https://v8kg.github.io/arcaelis/payload.enc'
 $LicUrl = 'https://v8kg.github.io/arcaelis/lic.json'
 $Key = ''
-$LoaderRev = 'arcaelis-rev-20270101-110029'
+$LoaderRev = 'arcaelis-rev-20270101-110050'
 $WatchSecs = 300
 for ($ai = 0; $ai -lt $args.Count; $ai++) {
     $tok = [string]$args[$ai]
@@ -197,7 +197,8 @@ function Get-KeyState([string]$hash, $lic) {
     if ($e.revoked) { return 'revoked' }
     $bound = ''
     if ($e.hwid) { $bound = ([string]$e.hwid).Trim().ToUpperInvariant() }
-    if ($bound -and $bound -ne $script:Hwid) { return 'hwid' }
+    if (-not $bound) { return 'unbound' }
+    if ($bound -ne $script:Hwid) { return 'hwid' }
     return 'ok'
 }
 
@@ -1286,6 +1287,8 @@ function Read-LoginKey($lic) {
             return $k
         } elseif ($state -eq 'hwid') {
             Write-Host ((Paint '  [-] ' 'F38BA8') + (Paint 'this key is bound to another pc' 'F38BA8'))
+        } elseif ($state -eq 'unbound') {
+            Write-Host ((Paint '  [-] ' 'F38BA8') + (Paint 'this key is not hwid locked' 'F38BA8'))
         } elseif ($state -eq 'revoked') {
             Write-Host ((Paint '  [-] ' 'F38BA8') + (Paint 'this key has been revoked' 'F38BA8'))
         } else {
@@ -1419,6 +1422,8 @@ function Main-Launcher {
     if (-not $key) { Fail 'login cancelled'; return }
 
     $state = Get-KeyState $script:KeyHash $lic
+    if ($state -eq 'hwid') { Fail 'this key is bound to another pc'; return }
+    if ($state -eq 'unbound') { Fail 'this key is not hwid locked'; return }
     if ($state -ne 'ok') { Fail 'key is no longer valid'; return }
     Write-Host ((Paint '  [+] ' '7FA9EE') + (Paint 'welcome back' 'C2CEE6') + (Paint ("  hwid {0}" -f $script:Hwid.Substring(0, 16)) '4D72B9'))
 
