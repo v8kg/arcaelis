@@ -5,44 +5,68 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>arcaelis panel</title>
 <style>
-:root{--bg:#0b090b;--line:#2a2026;--txt:#f3e9ee;--mut:#9a8a92;--pink:#f06890;--pink2:#ff8fb0;--bad:#ff8a94}
+:root{--bg:#0b090b;--panel:#140e13;--card:#181117;--card2:#120d11;--line:#2a2026;--line2:#3a2c34;--txt:#f3e9ee;--mut:#9a8a92;--dim:#d9ccd2;--pink:#f06890;--pink2:#ff8fb0;--plum:#c94b70;--bad:#ff8a94}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#2a121f 0%,#0b090b 60%);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh}
-.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
-header{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:16px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#f06890,#7c2b4a);box-shadow:0 0 24px #f0689044;display:grid;place-items:center;font-weight:800;color:#1a0b12}
-h1{font-size:20px;margin:0;letter-spacing:.3px}
-.sub{color:var(--mut);font-size:12px}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(1100px 560px at 18% -12%,#2a121f 0%,#0b090b 58%) fixed,#0b090b;color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 44px}
+header{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f06890,#7c2b4a);box-shadow:0 0 26px #f0689044;display:grid;place-items:center;font-weight:800;font-size:17px;color:#1a0b12;flex:none}
+h1{font-size:21px;margin:0;letter-spacing:.3px;font-weight:700}
+.sub{color:var(--mut);font-size:12px;margin-top:2px;word-break:break-all}
 .pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pill{padding:6px 11px;border-radius:999px;background:#1c1419;border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.pill{padding:6px 11px;border-radius:999px;background:#1c1419;border:1px solid var(--line);font-size:12px;color:var(--mut);white-space:nowrap}
 .pill b{color:var(--txt);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
-.card{background:linear-gradient(180deg,#181117,#120d11);border:1px solid var(--line);border-radius:16px;padding:14px 15px 15px;box-shadow:0 10px 30px #00000055}
-.card h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--pink);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.tabs{display:inline-flex;align-items:center;gap:4px;padding:5px;margin:0 0 16px;background:linear-gradient(180deg,#181117,#110c10);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 26px #00000044;max-width:100%;flex-wrap:wrap}
+.tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--mut);padding:8px 15px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.2px;display:inline-flex;align-items:center;gap:7px;transition:background .16s,color .16s,box-shadow .16s,transform .12s}
+.tab::before{content:"";width:6px;height:6px;border-radius:50%;background:#4a3a42;transition:background .16s,box-shadow .16s}
+.tab:hover{color:var(--txt);background:#221820}
+.tab:active{transform:scale(.97)}
+.tab.active{background:linear-gradient(135deg,var(--pink),var(--plum));color:#1a0b12;box-shadow:0 6px 18px #f0689038}
+.tab.active::before{background:#1a0b12;box-shadow:none}
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:15px 16px 16px;box-shadow:0 12px 32px #00000055}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--pink);margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .card h2 i{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);display:inline-block}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #ffffff08}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 1px;border-top:1px solid #ffffff08;min-height:42px}
 .card h2+.row{border-top:0}
-.row label{color:#d9ccd2}
-.big{font-weight:600;font-size:15px}
-input[type=range]{accent-color:var(--pink);width:150px;max-width:46vw}
-.val{color:var(--pink2);font-size:12px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
-.sw{appearance:none;-webkit-appearance:none;width:42px;height:22px;border-radius:999px;background:#2a2026;border:1px solid #3a2c34;position:relative;cursor:pointer;transition:.15s;flex:none;margin:0}
-.sw:checked{background:var(--pink);border-color:var(--pink)}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.row label{color:var(--dim)}
+.big{font-weight:600;font-size:15px;color:var(--txt)}
+.krow{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;flex-wrap:wrap}
+.val{color:var(--pink2);font-size:12px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{--p:50%;appearance:none;-webkit-appearance:none;width:180px;max-width:48vw;height:6px;border-radius:999px;padding:0;margin:0;cursor:pointer;outline:none;background:linear-gradient(90deg,var(--pink) 0%,var(--pink2) var(--p),#2a2026 var(--p),#2a2026 100%);box-shadow:inset 0 0 0 1px #ffffff0a,0 2px 8px #00000055;transition:box-shadow .15s}
+input[type=range]:hover{box-shadow:inset 0 0 0 1px #ffffff12,0 0 0 4px #f0689018}
+input[type=range]:focus-visible{box-shadow:0 0 0 4px #f0689030}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffd8e4 40%,var(--pink) 100%);border:2px solid #fff;box-shadow:0 0 0 4px #f0689030,0 0 14px #f0689099;cursor:grab;transition:transform .15s,box-shadow .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12);cursor:grabbing;box-shadow:0 0 0 5px #f0689040,0 0 18px #f06890cc}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:transparent}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffd8e4 40%,var(--pink) 100%);border:2px solid #fff;box-shadow:0 0 0 4px #f0689030,0 0 14px #f0689099;cursor:grab;transition:transform .15s,box-shadow .15s}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.12);cursor:grabbing;box-shadow:0 0 0 5px #f0689040,0 0 18px #f06890cc}
+.sw{appearance:none;-webkit-appearance:none;width:42px;height:22px;border-radius:999px;background:#2a2026;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s;flex:none;margin:0}
+.sw:checked{background:var(--pink);border-color:var(--pink);box-shadow:0 0 14px #f0689044}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .16s;box-shadow:0 1px 3px #00000066}
 .sw:checked::after{left:22px}
-select,button{font:inherit;color:var(--txt);background:#20171c;border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer}
+select,button{font:inherit;color:var(--txt);background:#20171c;border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
 button:hover,select:hover{border-color:#5a3a49}
-button.p{background:linear-gradient(135deg,#f06890,#c94b70);border:0;color:#1a0b12;font-weight:700;padding:8px 14px;border-radius:10px}
+button:active{transform:scale(.97)}
+select:focus-visible,.keybtn:focus-visible{outline:2px solid #f0689066;outline-offset:1px}
+button.p{background:linear-gradient(135deg,var(--pink),var(--plum));border:0;color:#1a0b12;font-weight:700;padding:8px 14px;border-radius:10px;box-shadow:0 5px 14px #f0689030}
 button.d{background:#2a1418;border-color:#5a2a35;color:#ff9aa2;padding:8px 14px;border-radius:10px}
 .keybtn{min-width:96px;font-size:12px}
-.keybtn.cap{border-color:var(--pink);color:var(--pink2)}
-.dot{width:8px;height:8px;border-radius:50%;background:#4a3a42;display:inline-block;margin-right:7px;vertical-align:middle}
+.keybtn.cap{border-color:var(--pink);color:var(--pink2);box-shadow:0 0 0 3px #f0689025}
+.dot{width:8px;height:8px;border-radius:50%;background:#4a3a42;display:inline-block;margin-right:7px;vertical-align:middle;transition:background .16s,box-shadow .16s}
 .dot.on{background:var(--pink);box-shadow:0 0 9px var(--pink)}
-.hue{display:flex;gap:6px;padding-top:2px;flex-wrap:wrap}
-.hue span{width:20px;height:20px;border-radius:6px;cursor:pointer;border:1px solid #ffffff22}
+.hue{display:flex;gap:7px;padding:8px 1px 2px;flex-wrap:wrap}
+.hue span{width:24px;height:24px;border-radius:8px;cursor:pointer;border:1px solid #ffffff22;transition:transform .12s,box-shadow .12s,border-color .12s}
+.hue span:hover{transform:translateY(-2px);border-color:#ffffff66;box-shadow:0 4px 12px #00000066}
 .note{color:var(--mut);font-size:12px;margin-top:6px}
-.krow{display:flex;align-items:center;gap:8px}
-footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
+footer{margin-top:20px;color:var(--mut);font-size:12px;text-align:center}
+@media (max-width:560px){.wrap{padding:18px 12px 34px}.pills{margin-left:0;width:100%}.tabs{display:flex;width:100%}.tab{flex:1 1 auto;justify-content:center;padding:8px 10px}.row{flex-wrap:wrap}.krow{margin-left:auto}input[type=range]{max-width:56vw}}
 </style>
 </head>
 <body>
@@ -57,8 +81,16 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
     <div class="pill">status <b id="pStatus">-</b></div>
   </div>
 </header>
-<div class="grid">
 
+<nav class="tabs" role="tablist" aria-label="arcaelis sections">
+  <button type="button" class="tab active" data-tab="combat" role="tab" aria-selected="true">Combat</button>
+  <button type="button" class="tab" data-tab="movement" role="tab" aria-selected="false">Movement</button>
+  <button type="button" class="tab" data-tab="visuals" role="tab" aria-selected="false">Visuals</button>
+  <button type="button" class="tab" data-tab="interface" role="tab" aria-selected="false">Interface</button>
+</nav>
+
+<section class="panel active" data-panel="combat" role="tabpanel">
+<div class="grid">
 <div class="card">
   <h2><i></i>Combat</h2>
   <div class="row"><label class="big"><span class="dot" data-lit="triggerOn"></span>Triggerbot</label><input type="checkbox" class="sw" data-b="triggerOn"></div>
@@ -66,29 +98,36 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
   <div class="row"><label>Silent aim</label><input type="checkbox" class="sw" data-b="silentAim"></div>
   <div class="row"><label>Team check</label><input type="checkbox" class="sw" data-b="teamCheck"></div>
   <div class="row"><label>Delay</label><div class="krow"><input type="range" data-r="triggerDelay" min="0" max="500" step="1"><span class="val" data-v="triggerDelay"></span></div></div>
-  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindTriggerMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindTriggerVk"></button></div></div>
+  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindTriggerMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button type="button" class="keybtn" data-key="bindTriggerVk"></button></div></div>
 </div>
+</div>
+</section>
 
+<section class="panel" data-panel="movement" role="tabpanel">
+<div class="grid">
 <div class="card">
   <h2><i></i>Spinbot</h2>
   <div class="row"><label class="big"><span class="dot" data-lit="spinOn"></span>Spinbot</label><input type="checkbox" class="sw" data-b="spinOn"></div>
   <div class="row"><label>Speed</label><div class="krow"><input type="range" data-r="spinSpeed" min="60" max="7500" step="10"><span class="val" data-v="spinSpeed"></span></div></div>
-  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindSpinMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindSpinVk"></button></div></div>
+  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindSpinMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button type="button" class="keybtn" data-key="bindSpinVk"></button></div></div>
 </div>
-
 <div class="card">
   <h2><i></i>Movement</h2>
   <div class="row"><label class="big"><span class="dot" data-lit="bhopOn"></span>Bunnyhop</label><input type="checkbox" class="sw" data-b="bhopOn"></div>
   <div class="row"><label>Speed</label><div class="krow"><input type="range" data-r="bhopSpeed" min="16" max="300" step="1"><span class="val" data-v="bhopSpeed"></span></div></div>
-  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindBhopMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindBhopVk"></button></div></div>
+  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindBhopMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button type="button" class="keybtn" data-key="bindBhopVk"></button></div></div>
   <div class="row"><label class="big"><span class="dot" data-lit="flyOn"></span>Fly</label><input type="checkbox" class="sw" data-b="flyOn"></div>
   <div class="row"><label>Speed</label><div class="krow"><input type="range" data-r="flySpeed" min="10" max="400" step="1"><span class="val" data-v="flySpeed"></span></div></div>
-  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindFlyMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindFlyVk"></button></div></div>
+  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindFlyMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button type="button" class="keybtn" data-key="bindFlyVk"></button></div></div>
   <div class="row"><label class="big"><span class="dot" data-lit="thirdOn"></span>Third person</label><input type="checkbox" class="sw" data-b="thirdOn"></div>
   <div class="row"><label>Distance</label><div class="krow"><input type="range" data-r="thirdDist" min="6" max="40" step="1"><span class="val" data-v="thirdDist"></span></div></div>
-  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindThirdMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button class="keybtn" data-key="bindThirdVk"></button></div></div>
+  <div class="row"><label>Keybind</label><div class="krow"><select data-mode="bindThirdMode"><option value="2">Toggle</option><option value="1">Hold</option><option value="0">Always</option></select><button type="button" class="keybtn" data-key="bindThirdVk"></button></div></div>
 </div>
+</div>
+</section>
 
+<section class="panel" data-panel="visuals" role="tabpanel">
+<div class="grid">
 <div class="card">
   <h2><i></i>Visuals</h2>
   <div class="row"><label>Box ESP</label><input type="checkbox" class="sw" data-b="boxEsp"></div>
@@ -107,13 +146,16 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
     <span data-p="220,0.04,0.97" style="background:#f2f4f7"></span>
   </div>
 </div>
-
 <div class="card">
   <h2><i></i>Character</h2>
   <div class="row"><label>Headless</label><input type="checkbox" class="sw" data-b="headless"></div>
   <div class="row"><label>Korblox</label><input type="checkbox" class="sw" data-b="korblox"></div>
 </div>
+</div>
+</section>
 
+<section class="panel" data-panel="interface" role="tabpanel">
+<div class="grid">
 <div class="card">
   <h2><i></i>Interface</h2>
   <div class="row"><label>StreamProof</label><input type="checkbox" class="sw" data-b="streamProof"></div>
@@ -123,16 +165,19 @@ footer{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}
   <div class="row"><label>Unlimited FPS</label><input type="checkbox" class="sw" id="unlim"></div>
   <div class="row"><label>Max FPS</label><div class="krow"><input type="range" id="fpsRange" min="15" max="1000" step="5"><span class="val" id="fpsVal"></span></div></div>
   <div class="row"><label>Low-end mode</label><input type="checkbox" class="sw" data-b="lowEnd"></div>
-  <div class="row"><label>Eject panic key</label><div class="krow"><button class="keybtn" data-key="bindEjectVk"></button></div></div>
+  <div class="row"><label>Eject panic key</label><div class="krow"><button type="button" class="keybtn" data-key="bindEjectVk"></button></div></div>
 </div>
-
 <div class="card">
   <h2><i></i>Session</h2>
-  <div class="row"><label>Overlay</label><button class="p" id="btnOv">Toggle overlay</button></div>
-  <div class="row"><label>Panic</label><button class="d" id="btnPanic">Eject everything</button></div>
+  <div class="row"><label>Overlay</label><button type="button" class="p" id="btnOv">Toggle overlay</button></div>
+  <div class="row"><label>Panic</label><button type="button" class="d" id="btnPanic">Eject everything</button></div>
+  <div class="note">Settings apply live. The site is the only control surface.</div>
 </div>
+</div>
+</section>
 
-</div>
+<div style="display:none" id="tabStore"></div>
+<footer>arcaelis</footer>
 </div>
 <script>
 var S={},capturing=null;
@@ -170,14 +215,24 @@ function fmtV(k,v){
   return v;
 }
 function fmtFps(f){return f>=1000?(f/1000).toFixed(1)+'k':Math.round(f)}
+function paintRange(el){if(!el)return;var mn=+el.min||0,mx=+el.max||100,v=+el.value;if(!isFinite(v))v=mn;var pc=mx>mn?((v-mn)/(mx-mn))*100:0;el.style.setProperty('--p',Math.max(0,Math.min(100,pc))+'%')}
+function setTab(name,store){
+  var tabs=$$('.tab');if(!tabs.length)return;
+  var ok=false;for(var i=0;i<tabs.length;i++){if(tabs[i].dataset.tab===name)ok=true}
+  if(!ok)name=tabs[0].dataset.tab;
+  tabs.forEach(function(t){var on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false')});
+  $$('.panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===name)});
+  if(store!==false){try{localStorage.setItem('arcaelis-tab',name)}catch(e){}}
+}
+try{setTab(localStorage.getItem('arcaelis-tab')||'combat',false)}catch(e){setTab('combat',false)}
 function render(){
   $$('[data-b]').forEach(function(el){var k=el.dataset.b;if(k in S)el.checked=!!S[k]});
-  $$('[data-r]').forEach(function(el){var k=el.dataset.r;if(!(k in S))return;if(el===document.activeElement&&el.matches(':active'))return;el.value=S[k];var v=document.querySelector('[data-v="'+k+'"]');if(v)v.textContent=fmtV(k,S[k])});
+  $$('[data-r]').forEach(function(el){var k=el.dataset.r;if(!(k in S))return;if(el===document.activeElement&&el.matches(':active'))return;el.value=S[k];paintRange(el);var v=document.querySelector('[data-v="'+k+'"]');if(v)v.textContent=fmtV(k,S[k])});
   $$('[data-mode]').forEach(function(el){var k=el.dataset.mode;if(k in S)el.value=String(S[k])});
   $$('[data-key]').forEach(function(el){if(capturing)return;var k=el.dataset.key;el.textContent=vkName(S[k])});
   $$('[data-lit]').forEach(function(el){el.classList.toggle('on',!!S[el.dataset.lit])});
   var un=S.maxFps<=0;var ur=$('#unlim');if(ur)ur.checked=un;
-  var fr=$('#fpsRange');if(fr&&!(fr===document.activeElement&&fr.matches(':active')))fr.value=un?1000:Math.max(15,Math.min(1000,S.maxFps||240));
+  var fr=$('#fpsRange');if(fr&&!(fr===document.activeElement&&fr.matches(':active')))fr.value=un?1000:Math.max(15,Math.min(1000,S.maxFps||240));paintRange(fr);
   var fv=$('#fpsVal');if(fv)fv.textContent=un?'Unlimited':(Math.round(S.maxFps||0)+' fps');
   var pf=$('#pFps');if(pf)pf.textContent=fmtFps(S.fps||0);
   var pm=$('#pMs');if(pm)pm.textContent=(S.fpsMs||0).toFixed(2)+' ms';
@@ -192,12 +247,12 @@ document.addEventListener('change',function(e){
   if(el.dataset&&el.dataset.b){set(el.dataset.b,el.checked?1:0);return}
   if(el.dataset&&el.dataset.mode){set(el.dataset.mode,el.value);return}
   if(el.id==='unlim'){set('maxFps',el.checked?0:240);return}
-  if(el.id==='fpsRange'){set('maxFps',el.value);return}
+  if(el.id==='fpsRange'){paintRange(el);set('maxFps',el.value);return}
 });
 document.addEventListener('input',function(e){
   var el=e.target;
-  if(el.dataset&&el.dataset.r){var k=el.dataset.r;S[k]=+el.value;var v=document.querySelector('[data-v="'+k+'"]');if(v)v.textContent=fmtV(k,S[k]);return}
-  if(el.id==='fpsRange'){var fv=$('#fpsVal');if(fv)fv.textContent=el.value+' fps'}
+  if(el.dataset&&el.dataset.r){var k=el.dataset.r;S[k]=+el.value;paintRange(el);var v=document.querySelector('[data-v="'+k+'"]');if(v)v.textContent=fmtV(k,S[k]);return}
+  if(el.id==='fpsRange'){paintRange(el);var fv=$('#fpsVal');if(fv)fv.textContent=el.value+' fps'}
 });
 document.addEventListener('pointerup',function(e){
   var el=e.target;
@@ -210,6 +265,8 @@ document.addEventListener('keyup',function(e){
 });
 document.addEventListener('click',function(e){
   if(skipClick){skipClick=false;e.preventDefault();e.stopPropagation();return}
+  var tb=e.target.closest?e.target.closest('.tab'):null;
+  if(tb){setTab(tb.dataset.tab);return}
   var p=e.target.closest?e.target.closest('[data-p]'):null;
   if(p){var a=p.dataset.p.split(',');api('/api/set','hue='+a[0]+'&sat='+a[1]+'&val='+a[2]).then(poll);return}
   var kb=e.target.closest?e.target.closest('[data-key]'):null;
@@ -267,6 +324,7 @@ window.addEventListener('keydown',function(e){
   var vk=(e.code==='Escape'||e.key==='Escape')?0:vkFromEvent(e);
   finishBind(vk);
 },true);
+$$('input[type=range]').forEach(paintRange);
 poll();setInterval(poll,500);
 </script>
 </body>
