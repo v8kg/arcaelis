@@ -4,7 +4,7 @@ $LocalPayload = ''
 $PayloadUrl = 'https://v8kg.github.io/kurkuri-panel/payload.enc'
 $LicUrl = 'https://v8kg.github.io/kurkuri-panel/lic.json'
 $Key = ''
-$LoaderRev = 'kurkuri-rev-20270101-022208'
+$LoaderRev = 'kurkuri-rev-20270101-022223'
 $WatchSecs = 300
 for ($ai = 0; $ai -lt $args.Count; $ai++) {
     $tok = [string]$args[$ai]
@@ -96,13 +96,8 @@ function Get-MirrorList([string]$url) {
         $out.Add("https://v8kg.github.io/kurkuri-panel/$p")
     }
     $out.Add($url)
-    if ($true) {
-        $out.Add("https://github.com/$u/$r/raw/$b/$p")
-        $out.Add("https://cdn.jsdelivr.net/gh/$u/$r@$b/$p")
-        if ($u -eq 'b9xr' -and $r -eq 'kurkuri') {
-            $out.Add("https://v8kg.github.io/kurkuri-panel/$p")
-        }
-    }
+    $out.Add("https://github.com/$u/$r/raw/$b/$p")
+    $out.Add("https://cdn.jsdelivr.net/gh/$u/$r@$b/$p")
     return $out
 }
 
