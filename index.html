@@ -219,16 +219,31 @@ document.addEventListener('click',function(e){
 });
 function isNavBtn(b){return b===3||b===4}
 var skipClick=false,skipCtx=false;
+function finishBind(vk){
+  var f=capturing;capturing=null;
+  $$('.keybtn').forEach(function(b){b.classList.remove('cap')});
+  set(f,vk);
+}
+window.addEventListener('pointerdown',function(e){
+  skipClick=false;skipCtx=false;
+  if(capturing){
+    if(e.button<=4){
+      e.preventDefault();e.stopPropagation();
+      if(e.button===0)skipClick=true;
+      if(e.button===2)skipCtx=true;
+      finishBind({0:1,1:2,2:4,3:5,4:6}[e.button]||0);
+    }
+    return;
+  }
+  if(isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
+},true);
 window.addEventListener('mousedown',function(e){
   if(capturing){
     if(e.button<=4){
       e.preventDefault();e.stopPropagation();
       if(e.button===0)skipClick=true;
       if(e.button===2)skipCtx=true;
-      var mm={0:1,1:2,2:4,3:5,4:6};
-      var ff=capturing;capturing=null;
-      $$('.keybtn').forEach(function(b){b.classList.remove('cap')});
-      set(ff,mm[e.button]||0);
+      finishBind({0:1,1:2,2:4,3:5,4:6}[e.button]||0);
     }
     return;
   }
@@ -240,11 +255,8 @@ window.addEventListener('mouseup',function(e){
 window.addEventListener('auxclick',function(e){
   if(capturing||isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
 },true);
-window.addEventListener('pointerdown',function(e){
-  if(isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
-},true);
 window.addEventListener('pointerup',function(e){
-  if(isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
+  if(capturing||isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
 },true);
 window.addEventListener('contextmenu',function(e){
   if(capturing||skipCtx){skipCtx=false;e.preventDefault();e.stopPropagation()}
@@ -252,10 +264,8 @@ window.addEventListener('contextmenu',function(e){
 window.addEventListener('keydown',function(e){
   if(!capturing)return;
   e.preventDefault();e.stopPropagation();
-  var f=capturing;capturing=null;
-  $$('.keybtn').forEach(function(b){b.classList.remove('cap')});
   var vk=(e.code==='Escape'||e.key==='Escape')?0:vkFromEvent(e);
-  set(f,vk);
+  finishBind(vk);
 },true);
 poll();setInterval(poll,500);
 </script>
