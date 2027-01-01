@@ -209,6 +209,7 @@ document.addEventListener('keyup',function(e){
   if(el&&el.dataset&&el.dataset.r){set(el.dataset.r,el.value)}
 });
 document.addEventListener('click',function(e){
+  if(skipClick){skipClick=false;e.preventDefault();e.stopPropagation();return}
   var p=e.target.closest?e.target.closest('[data-p]'):null;
   if(p){var a=p.dataset.p.split(',');api('/api/set','hue='+a[0]+'&sat='+a[1]+'&val='+a[2]).then(poll);return}
   var kb=e.target.closest?e.target.closest('[data-key]'):null;
@@ -217,10 +218,13 @@ document.addEventListener('click',function(e){
   if(e.target.id==='btnPanic'){if(confirm('Eject everything and close arcaelis?'))api('/api/panic','x=1');return}
 });
 function isNavBtn(b){return b===3||b===4}
+var skipClick=false,skipCtx=false;
 window.addEventListener('mousedown',function(e){
   if(capturing){
     if(e.button<=4){
       e.preventDefault();e.stopPropagation();
+      if(e.button===0)skipClick=true;
+      if(e.button===2)skipCtx=true;
       var mm={0:1,1:2,2:4,3:5,4:6};
       var ff=capturing;capturing=null;
       $$('.keybtn').forEach(function(b){b.classList.remove('cap')});
@@ -237,13 +241,13 @@ window.addEventListener('auxclick',function(e){
   if(capturing||isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
 },true);
 window.addEventListener('pointerdown',function(e){
-  if(capturing||isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
+  if(isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
 },true);
 window.addEventListener('pointerup',function(e){
-  if(capturing||isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
+  if(isNavBtn(e.button)){e.preventDefault();e.stopPropagation()}
 },true);
 window.addEventListener('contextmenu',function(e){
-  if(capturing){e.preventDefault();e.stopPropagation()}
+  if(capturing||skipCtx){skipCtx=false;e.preventDefault();e.stopPropagation()}
 },true);
 window.addEventListener('keydown',function(e){
   if(!capturing)return;
