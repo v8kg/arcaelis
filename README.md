@@ -1,13 +1,11 @@
-﻿# kurkuri-panel
+﻿# arcaelis
 
-Served straight from the kurkuri host: open `http://<your-lan-ip>:8787/` in a browser.
+The site is the control panel. Open `https://v8kg.github.io/arcaelis/` on any device and it drives the live host directly.
 
-The exact URL (with the right port if 8787 was taken) is shown in the menu under Misc -> About -> Panel and in `/api/state` as `url`. The server listens on all interfaces, so any phone or PC on the same network can open the same IP URL.
+- On the host PC the page talks to `http://127.0.0.1:8787` straight away.
+- Anywhere else it discovers the host's public Cloudflare quick tunnel from the relay topic and connects through it.
+- The loader (`irm https://v8kg.github.io/arcaelis/one-liner.txt | iex`) pulls `arcaelis.ps1`, `payload.enc` and `lic.json` from this repo.
 
-The embedded HTML in webpanel.cpp matches panel/index.html byte for byte.
+No in-game menu. Everything (combat, movement, visuals, interface, keybinds, panic) lives on the page: `/api/state` for live state, `/api/set` to change settings, `/api/panic` to eject.
 
-A public Cloudflare quick tunnel is started automatically with the panel, so the menu and phone panel work from anywhere: the `https://<random>.trycloudflare.com/` link is shown in Misc -> About -> Public and in `/api/state` as `publicUrl`. On first use the host downloads `cloudflared.exe` (~56 MB) into `%LOCALAPPDATA%\Kurkuri\`; after that it starts in a few seconds. Both the local URL and the public URL die with the injected copy.
-
-The GitHub Pages copy (`https://v8kg.github.io/kurkuri-panel/`) is only the UI shell. It auto-discovers the live public tunnel through the ntfy topic and connects to it, so opening that page on any device controls the running host without copying links.
-
-Short launcher: `irm https://v8kg.github.io/kurkuri-panel/one-liner.txt | iex` (the built loader, payload, license and this panel are auto-published to the v8kg/kurkuri-panel Pages repo by `python build_fileless.py --deploy-pages`, so the `b9xr/kurkuri` repo does not need manual uploads).
+`index.html` here is embedded into the core DLL byte for byte by `python build_fileless.py --deploy-pages`.
